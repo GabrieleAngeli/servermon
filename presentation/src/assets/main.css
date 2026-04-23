@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    @apply font-mono text-slate-200 bg-surface-900;
+  }
+  ::-webkit-scrollbar {
+    @apply w-1.5 h-1.5;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-surface-800;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-surface-500 rounded;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono font-medium
+           border transition-all duration-150 cursor-pointer select-none;
+  }
+  .btn-primary {
+    @apply btn bg-accent-primary/10 border-accent-primary/40 text-accent-primary
+           hover:bg-accent-primary/20 hover:border-accent-primary;
+  }
+  .btn-danger {
+    @apply btn bg-accent-danger/10 border-accent-danger/40 text-accent-danger
+           hover:bg-accent-danger/20 hover:border-accent-danger;
+  }
+  .btn-ghost {
+    @apply btn bg-transparent border-surface-500 text-slate-400
+           hover:border-slate-400 hover:text-slate-200;
+  }
+  .card {
+    @apply bg-surface-800 border border-surface-600 rounded;
+  }
+  .input {
+    @apply w-full bg-surface-700 border border-surface-500 text-slate-200
+           px-3 py-1.5 text-xs font-mono placeholder-slate-500
+           focus:outline-none focus:border-accent-primary/60 transition-colors;
+  }
+  .label {
+    @apply block text-xs text-slate-500 uppercase tracking-widest mb-1;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1 px-1.5 py-0.5 text-xs rounded-sm font-mono;
+  }
+  .badge-online  { @apply badge bg-accent-success/15 text-accent-success border border-accent-success/30; }
+  .badge-offline { @apply badge bg-accent-danger/15 text-accent-danger border border-accent-danger/30; }
+  .badge-unknown { @apply badge bg-slate-500/15 text-slate-400 border border-slate-500/30; }
+  .badge-warn    { @apply badge bg-accent-warning/15 text-accent-warning border border-accent-warning/30; }
+  .pulse-dot {
+    @apply w-1.5 h-1.5 rounded-full inline-block;
+  }
+  .pulse-online  { @apply pulse-dot bg-accent-success animate-pulse; }
+  .pulse-offline { @apply pulse-dot bg-accent-danger; }
+  .pulse-unknown { @apply pulse-dot bg-slate-500; }
+}
